@@ -13,6 +13,7 @@ ansible-galaxy role install mikinhas.base
 ## Features
 
 - System packages update, upgrade and installation
+- Extra apt repositories (deb822)
 - Automatic security updates (unattended-upgrades)
 - SSH hardening (modern ciphers, key-only authentication)
 - Fail2ban with SSH jail
@@ -32,6 +33,37 @@ ansible-galaxy role install mikinhas.base
 | --- | --- | --- |
 | `base_packages` | `[vim]` | Base packages to install |
 | `base_extra_packages` | `[]` | Additional packages to install |
+| `base_apt_repositories` | `[]` | Extra apt repositories (see below) |
+
+Each entry of `base_apt_repositories` is written to
+`/etc/apt/sources.list.d/<name>.sources` (deb822 format), before the package
+cache is updated, and accepts:
+
+| Key | Default | Description |
+| --- | --- | --- |
+| `name` | — | Repository name, used as the file name (required) |
+| `uris` | — | URI or list of URIs (required) |
+| `suites` | — | Suite or list of suites (required) |
+| `components` | — | Component or list of components |
+| `signed_by` | — | Path to the keyring, or URL of the key |
+| `types` | `deb` | `deb` and/or `deb-src` |
+| `architectures` | — | Architecture or list of architectures |
+| `enabled` | `true` | Whether the repository is enabled |
+| `state` | `present` | `present` or `absent` |
+
+```yaml
+# Debian "non-free-firmware" component, e.g. for GPU firmware packages
+base_apt_repositories:
+  - name: debian-non-free-firmware
+    uris: http://deb.debian.org/debian
+    suites:
+      - trixie
+      - trixie-updates
+    components: non-free-firmware
+    signed_by: /usr/share/keyrings/debian-archive-keyring.gpg
+base_extra_packages:
+  - firmware-amd-graphics
+```
 
 ### Unattended Upgrades
 

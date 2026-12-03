@@ -4,6 +4,18 @@ base_packages:
   - vim
 base_extra_packages: []
 
+# Extra apt repositories, in deb822 format
+# (written to /etc/apt/sources.list.d/<name>.sources)
+base_apt_repositories: []
+# Debian "non-free-firmware" component, e.g. for GPU firmware packages
+# - name: debian-non-free-firmware
+#   uris: http://deb.debian.org/debian
+#   suites:
+#     - trixie
+#     - trixie-updates
+#   components: non-free-firmware
+#   signed_by: /usr/share/keyrings/debian-archive-keyring.gpg
+
 # Automatic security updates
 base_unattended_upgrades: true
 base_unattended_upgrades_autoreboot: false

@@ -3,6 +3,12 @@
   hosts: all
   gather_facts: true
   vars:
+    base_apt_repositories:
+      - name: molecule-test
+        uris: http://archive.ubuntu.com/ubuntu
+        suites: noble-proposed
+        components: main
+        signed_by: /usr/share/keyrings/ubuntu-archive-keyring.gpg
     base_fail2ban_filters:
       - name: molecule-test
         content: |

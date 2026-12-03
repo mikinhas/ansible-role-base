@@ -11,6 +11,15 @@ def test_base_packages_are_installed(host):
     assert package.is_installed
 
 
+def test_extra_apt_repository_is_configured(host):
+    """Verify that the extra apt repository is written in deb822 format."""
+    source = host.file("/etc/apt/sources.list.d/molecule-test.sources")
+    assert source.exists
+    assert source.is_file
+    assert source.contains("^Suites: noble-proposed$")
+    assert source.contains("^Components: main$")
+
+
 # Unattended upgrades
 
 def test_unattended_upgrades_is_installed(host):
